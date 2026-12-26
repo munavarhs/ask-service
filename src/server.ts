@@ -9,6 +9,7 @@ export function buildApp() {
   });
 
   app.get("/health", async () => ({ status: "ok" }));
+  app.get("/version", async () => ({ versionId: "MH-001" }));
 
   return app;
 }
