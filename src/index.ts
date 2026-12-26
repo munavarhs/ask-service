@@ -1,11 +1,13 @@
-import { config } from "./config.js";
+import { loadConfig } from "./config.js";
 import { buildApp } from "./server.js";
 
-const app = buildApp();
-const localhost = "0.0.0.0";
+const host = "0.0.0.0"; // all network interfaces
+
 try {
-  await app.listen({ port: config.PORT, host: localhost });
+  const config = loadConfig(process.env);
+  const app = buildApp(config);
+  await app.listen({ port: config.PORT, host });
 } catch (err) {
-  app.log.error(err);
+  console.error(err instanceof Error ? err.message : err);
   process.exit(1);
 }

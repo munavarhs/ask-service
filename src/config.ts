@@ -9,11 +9,16 @@ const envSchema = z.object({
     .default("info"),
 });
 
-const result = envSchema.safeParse(process.env);
+export type Config = z.infer<typeof envSchema>;
 
-if (!result.success) {
-  console.error(`Invalid environment variables:\n${z.prettifyError(result.error)}`);
-  process.exit(1);
+export function loadConfig(env: Record<string, string | undefined>): Config {
+  const result = envSchema.safeParse(env);
+
+  if (!result.success) {
+    throw new Error(
+      `Invalid environment variables:\n${z.prettifyError(result.error)}`,
+    );
+  }
+
+  return result.data;
 }
-
-export const config = result.data;

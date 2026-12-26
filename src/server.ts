@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import Fastify from "fastify";
-import { config } from "./config.js";
+import { loadConfig, type Config } from "./config.js";
 
-export function buildApp() {
+export function buildApp(config: Config) {
   const app = Fastify({
     logger: { level: config.LOG_LEVEL },
     genReqId: () => randomUUID(),
@@ -10,6 +10,7 @@ export function buildApp() {
 
   app.get("/health", async () => ({ status: "ok" }));
   app.get("/version", async () => ({ versionId: "MH-001" }));
+  app.get("/version2", async () => loadConfig({}));
 
   return app;
 }
